@@ -4,32 +4,60 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Invitación Especial • 18 de Diciembre</title>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background-color: #F9F6F0;
-      background-image: radial-gradient(circle at top, #f4e6ee 0%, #F9F6F0 65%, #ebe1f4 100%);
+      background-image: radial-gradient(circle at top, #fcfaf7 0%, #f7eff3 50%, #eae1f0 100%);
       font-family: 'Montserrat', sans-serif;
-      padding: 18px;
       color: #4A0E17;
+      padding: 20px 14px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
     }
-    .contenedor-invitacion {
-      max-width: 440px;
+
+    /* --- CONTENEDOR PRINCIPAL CON BORDE FLORAL --- */
+    .landing-container {
+      position: relative;
+      max-width: 500px;
       width: 100%;
       background: #ffffff;
-      border-radius: 30px;
-      padding: 26px 20px 36px;
-      text-align: center;
-      box-shadow: 0 20px 45px rgba(74, 14, 23, 0.14);
+      border-radius: 35px;
+      box-shadow: 0 20px 50px rgba(74, 14, 23, 0.14);
       border: 1.5px solid #e6c6cd;
-      animation: aparecer 0.8s ease-out;
+      text-align: center;
+      overflow: hidden;
     }
-    .badge-superior {
+
+    /* Banner floral superior usando tu archivo marcopie.jpg */
+    .borde-floral-superior {
+      width: 100%;
+      display: block;
+      margin-bottom: -35px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+    }
+
+    /* Banner floral inferior (volteado en espejo) */
+    .borde-floral-inferior {
+      width: 100%;
+      display: block;
+      transform: scaleY(-1);
+      margin-top: -25px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+    }
+
+    .contenido-interno {
+      position: relative;
+      z-index: 2;
+      padding: 0 22px 10px;
+    }
+
+    .badge {
       display: inline-block;
       background: #4A0E17;
       color: #F9F6F0;
@@ -38,26 +66,28 @@
       letter-spacing: 2.2px;
       padding: 6px 16px;
       border-radius: 50px;
-      margin-bottom: 16px;
       text-transform: uppercase;
+      margin-bottom: 18px;
     }
+
+    /* --- PORTADA: MARCO OVALADO Y NOMBRE --- */
     .marco-wrapper {
       position: relative;
       width: 100%;
-      margin: 0 auto 18px;
+      margin: 0 auto 22px;
     }
     .marco-wrapper img {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 16px;
+      border-radius: 20px;
     }
     .contenido-ovalo {
       position: absolute;
       top: 54%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 64%;
+      width: 66%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -65,18 +95,20 @@
     }
     .nombre-invitada {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(32px, 8vw, 44px);
+      font-size: clamp(30px, 8vw, 44px);
       color: #4A0E17;
       line-height: 1.05;
-      margin-bottom: 4px;
-      text-shadow: 0 1px 2px rgba(74, 14, 23, 0.12);
+      margin-bottom: 3px;
+      text-shadow: 0 1px 2px rgba(74, 14, 23, 0.1);
     }
     .sub-invitacion {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(11px, 3vw, 13.5px);
+      font-size: clamp(10px, 2.8vw, 13px);
       color: #6b2430;
-      line-height: 1.3;
+      line-height: 1.35;
     }
+
+    /* --- FECHA DESTACADA --- */
     .fecha-pill {
       display: inline-block;
       background: linear-gradient(90deg, #eadbf5, #f7d9df);
@@ -84,63 +116,214 @@
       font-weight: 600;
       font-size: 13px;
       letter-spacing: 2px;
-      padding: 8px 22px;
+      padding: 8px 24px;
       border-radius: 50px;
       border: 1px solid #D88D94;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .nombre-congreso {
       font-family: 'Great Vibes', cursive;
-      font-size: 36px;
+      font-size: 38px;
       color: #4A0E17;
-      line-height: 1.15;
-      margin-bottom: 10px;
+      line-height: 1.1;
+      margin-bottom: 16px;
     }
-    .frase-final {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 14px;
-      color: #703943;
-      line-height: 1.5;
-      padding: 12px 14px 0;
-      border-top: 1px solid #eed7dc;
+
+    /* --- SECCIÓN BIENVENIDA (PASTORA) --- */
+    .bienvenida-section {
+      margin: 34px 0;
+      padding: 28px 10px 0;
+      border-top: 1.5px dashed #ebd6da;
     }
-    .eslogan {
+    .pastora-foto-marco {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 20px rgba(74, 14, 23, 0.18);
+      margin: 0 auto 16px;
+      background-color: #f7eff3;
+    }
+    .pastora-foto-marco img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      margin-top: 8px;
+    }
+    h3.titulo-seccion {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      color: #4A0E17;
+      margin-bottom: 8px;
+    }
+    .texto-pastora {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #592d34;
+      margin-bottom: 12px;
+    }
+    .firma-pastora {
+      font-family: 'Great Vibes', cursive;
+      font-size: 30px;
+      color: #A75C68;
+    }
+
+    /* --- SECCIÓN GALERÍA INTERACTIVA (ADORACIÓN) --- */
+    .galeria-section {
+      margin: 34px 0;
+      padding-top: 28px;
+      border-top: 1.5px dashed #ebd6da;
+    }
+    .galeria-carrusel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-top: 18px;
+      scrollbar-width: thin;
+      scrollbar-color: #D88D94 rgba(0,0,0,0.05);
+    }
+    .galeria-item {
+      scroll-snap-align: center;
+      flex: 0 0 86%;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(74, 14, 23, 0.12);
+      border: 1.5px solid #f0dde1;
+    }
+    .galeria-item img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+    .swipe-indicador {
+      font-size: 10px;
+      color: #8f5c66;
+      letter-spacing: 1.2px;
+      margin-top: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* --- CIERRE Y BOTÓN DE ACCIÓN --- */
+    .cierre-section {
+      background: linear-gradient(135deg, #F9F6F0 0%, #f7eff3 100%);
+      border-radius: 24px;
+      padding: 24px 16px;
+      border: 1.5px solid #ebd6da;
+      margin-top: 20px;
+    }
+    .eslogan-final {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: #4A0E17;
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+    .sub-eslogan {
+      display: block;
       font-family: 'Montserrat', sans-serif;
       font-style: normal;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 11px;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: #4A0E17;
+      color: #703943;
+      margin-top: 6px;
     }
-    @keyframes aparecer {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+    .btn-calendario {
+      display: inline-block;
+      background: #4A0E17;
+      color: #F9F6F0;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 1.2px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      transition: background 0.3s;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(74, 14, 23, 0.2);
+    }
+    .btn-calendario:hover { background: #691623; }
+    .nota-fecha { font-size: 11px; color: #7a4952; }
+
+    @media (max-width: 480px) {
+      body { padding: 12px 8px 30px; }
+      .contenido-interno { padding: 0 14px 10px; }
+      .galeria-item img { height: 230px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="contenedor-invitacion">
-    <div class="badge-superior">✦ Invitación Especial ✦</div>
+  <div class="landing-container">
+    <!-- Borde floral superior con flores verde, rosa y lila -->
+    <img src="marcopie.jpg" alt="" class="borde-floral-superior" />
 
-    <div class="marco-wrapper">
-      <img src="marco.jpg" alt="Marco Floral" />
-      <div class="contenido-ovalo">
-        <div class="nombre-invitada" id="nombreTexto">Mujer,</div>
-        <div class="sub-invitacion">tienes una invitación<br>especial este</div>
+    <div class="contenido-interno">
+      <div class="badge">✦ Invitación Especial ✦</div>
+
+      <!-- SECCIÓN 1: PORTADA CON MARCO OVALADO -->
+      <div class="marco-wrapper">
+        <img src="marco.jpg" alt="Marco Floral del Congreso" />
+        <div class="contenido-ovalo">
+          <div class="nombre-invitada" id="nombreTexto">Mujer,</div>
+          <div class="sub-invitacion">tienes una invitación<br>especial este</div>
+        </div>
+      </div>
+
+      <!-- FECHA Y TÍTULO -->
+      <div class="fecha-pill">18 DE DICIEMBRE</div>
+      <div class="nombre-congreso">Mujer, Fuiste Creada para Impactar</div>
+
+      <!-- SECCIÓN 2: BIENVENIDA (LA PASTORA) -->
+      <div class="bienvenida-section" id="seccionPastora">
+        <div class="pastora-foto-marco">
+          <img src="pastora.jpg" alt="Pastora Idannia de Gil" onerror="document.getElementById('seccionPastora').style.display='none';" />
+        </div>
+        <h3 class="titulo-seccion">Un Mensaje para Ti</h3>
+        <p class="texto-pastora">
+          Dios te ha diseñado con un propósito eterno. En este tiempo, descubrirás el poder de Su diseño en ti y cómo fuiste creada para impactar tu entorno con Su gracia. ¡Te esperamos con el corazón abierto!
+        </p>
+        <div class="firma-pastora">Pastora Idannia de Gil</div>
+      </div>
+
+      <!-- SECCIÓN 3: GALERÍA DE ADORACIÓN (5 FOTOS) -->
+      <div class="galeria-section">
+        <h3 class="titulo-seccion">Adoración y Alabanza</h3>
+        <p class="texto-pastora">Un vistazo a la atmósfera que viviremos: intimidad, unidad y renovación en Su presencia.</p>
+
+        <div class="galeria-carrusel">
+          <div class="galeria-item"><img src="adoracion1.jpg" alt="Adoración Congregacional" /></div>
+          <div class="galeria-item"><img src="adoracion2.jpg" alt="Oración y Palabra" /></div>
+          <div class="galeria-item"><img src="adoracion3.jpg" alt="Alabanza" /></div>
+          <div class="galeria-item"><img src="adoracion4.jpg" alt="Unidad de Mujeres" /></div>
+          <div class="galeria-item"><img src="adoracion5.jpg" alt="Ministración y Abrazo" /></div>
+        </div>
+        <div class="swipe-indicador">← Desliza para ver más fotos →</div>
+      </div>
+
+      <!-- SECCIÓN 4: CIERRE Y ACCIÓN -->
+      <div class="cierre-section">
+        <p class="eslogan-final">
+          «Eres hechura de las manos de Dios: diseñada en Cristo Jesús con un propósito eterno.»
+          <span class="sub-eslogan">Su diseño en ti, Su gloria al mundo</span>
+        </p>
+        <a href="data:text/calendar;charset=utf8,BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:20261218T100000\nSUMMARY:Congreso de Mujeres - Creada para Impactar\nDESCRIPTION:Eres hechura de las manos de Dios: diseñada en Cristo Jesús con un propósito eterno.\nLOCATION:Iglesia Cristiana\nEND:VEVENT\nEND:VCALENDAR"
+           class="btn-calendario" download="Recordatorio_Congreso.ics">
+          AGENDAR EN MI CALENDARIO
+        </a>
+        <p class="nota-fecha">18 de Diciembre • 10:00 AM</p>
       </div>
     </div>
 
-    <div class="fecha-pill">18 DE DICIEMBRE</div>
-    <div class="nombre-congreso">Mujer, Fuiste Creada para Impactar</div>
-    <p class="frase-final">
-      «Eres hechura de las manos de Dios: diseñada en Cristo Jesús con un propósito eterno.»
-      <span class="eslogan">Su diseño en ti, Su gloria al mundo</span>
-    </p>
+    <!-- Borde floral inferior -->
+    <img src="marcopie.jpg" alt="" class="borde-floral-inferior" />
   </div>
 
   <script>
@@ -149,7 +332,9 @@
     if (nombre && nombre.trim() !== "") {
       const limpio = decodeURIComponent(nombre.trim());
       const capitalizado = limpio.replace(/\b\w/g, l => l.toUpperCase());
-      document.getElementById('nombreTexto').textContent = capitalizado + ',';
+      const cortado = capitalizado.length > 25 ? capitalizado.substring(0, 22) + '...' : capitalizado;
+      document.getElementById('nombreTexto').textContent = cortado + ',';
+      document.title = 'Invitación Especial • ' + cortado;
     }
   </script>
 
